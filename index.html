@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Penyewa · PT RASA Bali</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="logo-rasa.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1515);--paper:light-dark(#ffffff,#111d1d);--ink:light-dark(#12201f,#e9f0ee);--mute:light-dark(#5b6b69,#9fb1ae);--line:light-dark(#dfe7e5,#24393a);--soft:light-dark(#f2f7f6,#152424);--sea:light-dark(#0b4d4f,#5fb3ae);--seaD:light-dark(#083a3c,#0a2a2b);--gold:#e8b04a;--coral:#c8553d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{background:linear-gradient(160deg,#0b4d4f,#083a3c);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{padding-top:22px;padding-bottom:30px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{background:#fff;border-radius:12px;padding:8px 14px;display:inline-block}
+.brand img{height:52px;display:block}
+.lang{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:99px;overflow:hidden}
+.lang button{background:none;border:0;color:#fff;font:600 14px Manrope,sans-serif;padding:8px 14px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#0b4d4f}
+.hero h1{font-size:clamp(32px,6vw,46px);margin-top:22px;text-wrap:balance}
+.hero p{color:#d4e7e5;margin:10px 0 0;max-width:52ch}
+.steps{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.steps span{font-size:13px;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 12px}
+.hero svg{position:absolute;right:-70px;top:-60px;width:260px;opacity:.12;pointer-events:none}
+main{padding:22px 0 40px}
+.sec{border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,26px);margin-bottom:16px;background:var(--paper)}
+.sec h2{font-size:25px;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.full{grid-column:1/-1}
+@media(max-width:560px){.g{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+label.f i{font-style:normal;color:var(--coral)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);border-radius:9px;padding:10px 12px;min-height:46px;width:100%}
+textarea{min-height:72px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--sea);outline-offset:1px}
+.bad{border-color:var(--coral)!important;background:color-mix(in srgb,var(--coral) 6%,var(--bg))}
+.drop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:560px){.drop{grid-template-columns:minmax(0,1fr)}}
+.up{border:1.5px dashed color-mix(in srgb,var(--sea) 50%,transparent);border-radius:12px;padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer;min-height:170px;position:relative;background:var(--soft)}
+.up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.up b{font-size:15px}
+.up small{color:var(--mute);font-size:13px}
+.up img{max-width:100%;max-height:120px;border-radius:8px}
+.up.ok{border-style:solid;border-color:var(--sea)}
+.agree{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:10px;background:var(--soft);font-size:15px;cursor:pointer}
+.agree input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--sea);margin-top:2px}
+.send{width:100%;min-height:54px;border:0;border-radius:12px;background:var(--sea);color:#fff;font:700 17px Manrope,sans-serif;cursor:pointer;margin-top:16px}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:12px;font-size:14px;color:var(--coral);min-height:1em}
+.priv{font-size:13px;color:var(--mute);margin-top:14px}
+.done{text-align:center;padding:40px 16px}
+.done h2{font-size:34px}
+.code{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,10vw,60px);color:var(--sea);letter-spacing:.04em;margin:14px 0 4px;font-weight:700}
+.done .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer;margin:6px;text-decoration:none}
+.done .btn.p{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+footer.ft{border-top:1px solid var(--line);padding:20px 0 30px;font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="wrap">
+ <div class="top"><span class="brand"><img src="logo-rasa.png" alt="PT Restu Agung Semesta Abadi"></span>
+ <div class="lang" role="group" aria-label="Bahasa"><button type="button" data-l="id" aria-pressed="true">ID</button><button type="button" data-l="en" aria-pressed="false">EN</button></div></div>
+ <h1 data-t="title">Data penyewa mobil lepas kunci</h1>
+ <p data-t="lead">Lengkapi data ini sebelum serah terima kendaraan, agar proses di lokasi lebih cepat.</p>
+ <div class="steps"><span data-t="s1">1 · Identitas</span><span data-t="s2">2 · Tiket pesawat</span><span data-t="s3">3 · Tempat menginap</span><span data-t="s4">4 · Rencana sewa</span></div>
+</div>
+</header>
+
+<main class="wrap" id="app">
+<form id="frm" novalidate>
+<section class="sec c-id"><h2 data-t="h1">Identitas penyewa</h2>
+<div class="g">
+ <label class="f full"><span><span data-t="nama">Nama lengkap sesuai KTP / Paspor</span> <i>*</i></span><input id="nama" required autocomplete="name"></label>
+ <label class="f"><span data-t="wn">Kewarganegaraan</span><select id="wn"><option value="WNI">WNI · Indonesia</option><option value="WNA">WNA · Foreign</option></select></label>
+ <label class="f"><span><span data-t="idno">No. KTP / Paspor</span> <i>*</i></span><input id="no_identitas" required></label>
+ <label class="f"><span><span data-t="sim">No. SIM A / IDP</span> <i>*</i></span><input id="no_sim" required></label>
+ <label class="f"><span><span data-t="hp">No. WhatsApp</span> <i>*</i></span><input id="no_hp" type="tel" required autocomplete="tel" placeholder="+62 812…"></label>
+ <label class="f full"><span data-t="email">Email</span><input id="email" type="email" autocomplete="email"></label>
+ <label class="f full"><span data-t="darurat">Kontak darurat (nama &amp; nomor)</span><input id="kontak_darurat"></label>
+</div>
+</section>
+
+<section class="sec c-tiket"><h2 data-t="h2">Tiket pesawat</h2>
+<div class="g">
+ <label class="f"><span><span data-t="fl1">Penerbangan tiba (maskapai &amp; no.)</span> <i>*</i></span><input id="flight_tiba" required placeholder="GA 402"></label>
+ <label class="f"><span><span data-t="tg1">Tanggal &amp; jam tiba</span> <i>*</i></span><input id="tgl_tiba" type="datetime-local" required></label>
+ <label class="f"><span data-t="fl2">Penerbangan pulang</span><input id="flight_pulang" placeholder="QZ 7521"></label>
+ <label class="f"><span data-t="tg2">Tanggal &amp; jam pulang</span><input id="tgl_pulang" type="datetime-local"></label>
+</div>
+</section>
+
+<section class="sec c-hotel"><h2 data-t="h3">Tempat menginap di Bali</h2>
+<div class="g">
+ <label class="f full"><span><span data-t="hotel">Nama hotel / villa</span> <i>*</i></span><input id="hotel" required></label>
+ <label class="f full"><span><span data-t="alamat">Alamat lengkap &amp; nomor kamar</span> <i>*</i></span><textarea id="alamat_inap" required></textarea></label>
+</div>
+</section>
+
+<section class="sec c-rencana"><h2 data-t="h4">Rencana sewa</h2>
+<div class="g">
+ <label class="f"><span><span data-t="ambil">Rencana ambil</span> <i>*</i></span><input id="rencana_ambil" type="datetime-local" required></label>
+ <label class="f"><span><span data-t="kembali">Rencana kembali</span> <i>*</i></span><input id="rencana_kembali" type="datetime-local" required></label>
+ <label class="f"><span data-t="lok">Lokasi serah terima</span><select id="lokasi"><option>Bandara I Gusti Ngurah Rai</option><option>Kantor PT RASA</option><option>Antar ke hotel/villa</option><option>Pelabuhan Benoa</option></select></label>
+ <label class="f"><span data-t="mobil">Mobil yang diinginkan</span><input id="mobil" placeholder="Avanza, Innova, BYD M6…"></label>
+</div>
+</section>
+
+<section class="sec c-dok"><h2 data-t="h5">Unggah dokumen</h2>
+<div class="drop">
+ <label class="up" id="upKtp"><input id="fKtp" type="file" accept="image/*,application/pdf"><b data-t="uKtp">Foto KTP / Paspor *</b><small data-t="uHint">JPG, PNG atau PDF · maks 5 MB</small><span class="pv"></span></label>
+ <label class="up" id="upTiket"><input id="fTiket" type="file" accept="image/*,application/pdf"><b data-t="uTik">E-ticket pesawat *</b><small data-t="uHint">JPG, PNG atau PDF · maks 5 MB</small><span class="pv"></span></label>
+</div>
+</section>
+
+<label class="agree"><input type="checkbox" id="setuju"><span data-t="agree">Saya menyatakan data di atas benar dan menyetujui ketentuan sewa PT RASA, termasuk denda keterlambatan Rp 50.000 per jam.</span></label>
+<button class="send" id="send" type="submit" data-t="send">Kirim data</button>
+<div class="msg" id="msg" role="alert"></div>
+<p class="priv" data-t="priv">Data dan dokumen Anda disimpan tertutup dan hanya dibuka oleh petugas PT RASA untuk verifikasi sewa.</p>
+</form>
+</main>
+
+<footer class="ft"><div class="wrap">PT Restu Agung Semesta Abadi · Jl. By Pass Ngurah Rai, Gg. Adijaya I No. 02, Pemogan, Denpasar Selatan, Bali · WA +62 8777 6066 999</div></footer>
+
+<style>/* TRIDATU */
+:root{--bg:light-dark(#ffffff,#0d0d0d);--paper:light-dark(#ffffff,#161616);--ink:light-dark(#141414,#f2f2f2);--mute:light-dark(#5e5a5a,#aaa4a4);--line:light-dark(#e6e1e1,#2e2828);--soft:light-dark(#f8f5f5,#1d1717);--sea:light-dark(#b3171f,#ec4b52);--seaD:#121212;--gold:#d8262d;--coral:#b3171f}
+.hero{background:#121212!important;color:#fff;border-bottom:5px solid #b3171f}
+.hero p,.co,.no{color:#d2cccc!important}
+.no strong{color:#ff5a60!important}
+.lang button[aria-pressed=true]{color:#121212!important}
+.tali{display:block;width:100%;height:30px}
+.tali.sm{height:15px}
+.btn.p{background:var(--sea);border-color:var(--sea)}
+:root[data-theme=dark] .btn.p{color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.p{color:#fff}}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+
+.hero .wrap{padding-top:22px!important;padding-bottom:22px!important}
+.hero svg.tali{position:static;width:100%;opacity:1;right:auto;top:auto}
+main.wrap{padding-top:22px!important;padding-bottom:40px!important}
+.lang button[aria-pressed=true]{background:#fff}
+.up{background:var(--soft);border-color:color-mix(in srgb,var(--sea) 45%,transparent)}
+.wrap{max-width:none!important;padding:0 clamp(16px,3.2vw,56px)!important}
+.steps span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18)}
+@media(min-width:1024px){
+ #frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start;grid-template-areas:"id tiket" "id hotel" "rencana dok"}
+ #frm>*{grid-column:1/-1}
+ #frm>.sec{margin:0}
+ #frm>.c-id{grid-area:id}#frm>.c-tiket{grid-area:tiket}#frm>.c-hotel{grid-area:hotel}#frm>.c-rencana{grid-area:rencana}#frm>.c-dok{grid-area:dok}
+ .agree{margin-top:4px}
+ .send{max-width:420px;justify-self:end;margin-top:0}
+ .msg,.priv{justify-self:end;text-align:right}
+ .hero h1{max-width:24ch}
+}
+@media(min-width:1560px){
+ #frm{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"id tiket hotel" "id rencana dok"}
+}
+@media(max-width:600px){
+ .hero .wrap{padding-top:14px!important;padding-bottom:16px!important}
+ .brand img{height:38px}
+ .hero h1{font-size:28px;margin-top:14px}
+ .hero p{font-size:14px}
+ .steps{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+ .steps span{flex:none}
+ .wrap{padding:0 10px!important}
+ main{padding-top:12px}
+ .sec{border-radius:18px;padding:16px;margin-bottom:12px}
+ .sec h2{font-size:22px}
+ .send{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 10px 26px rgba(179,23,31,.35);border-radius:16px;z-index:5}
+}
+</style>
+<script>
+{
+const SB="https://wgixrwqiamwxaxujrgwv.supabase.co";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndnaXhyd3FpYW13eGF4dWpyZ3d2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMzA4NTcsImV4cCI6MjEwODkwNjg1N30.i4Sc8dHuIMIeWGgHE-SKqQH8lqPWm_7NtD37Ko7mphw";
+const WA="6287776066999";
+const $=id=>document.getElementById(id);
+const EN={title:"Self-drive car rental details",lead:"Please complete this form before vehicle handover so pick-up is quick.",s1:"1 · Identity",s2:"2 · Flight ticket",s3:"3 · Accommodation",s4:"4 · Rental plan",h1:"Renter identity",nama:"Full name as on ID / Passport",wn:"Nationality",idno:"ID / Passport no.",sim:"Driving licence / IDP no.",hp:"WhatsApp number",email:"Email",darurat:"Emergency contact (name & number)",h2:"Flight ticket",fl1:"Arrival flight (airline & no.)",tg1:"Arrival date & time",fl2:"Return flight",tg2:"Return date & time",h3:"Where you stay in Bali",hotel:"Hotel / villa name",alamat:"Full address & room number",h4:"Rental plan",ambil:"Pick-up",kembali:"Return",lok:"Handover location",mobil:"Preferred car",h5:"Upload documents",uKtp:"ID card / Passport photo *",uTik:"Flight e-ticket *",uHint:"JPG, PNG or PDF · max 5 MB",agree:"I confirm the details are correct and agree to PT RASA rental terms, including a late return fee of IDR 50,000 per hour.",send:"Submit",priv:"Your data and documents are stored privately and only opened by PT RASA staff for rental verification."};
+const ID={};document.querySelectorAll("[data-t]").forEach(e=>{if(!ID[e.dataset.t])ID[e.dataset.t]=e.textContent;});
+let lang="id";
+const MSG={id:{req:"Mohon lengkapi isian yang ditandai.",file:"Unggah foto KTP/Paspor dan e-ticket.",agree:"Centang persetujuan terlebih dahulu.",date:"Tanggal kembali harus setelah tanggal ambil.",big:"Ukuran file maksimal 5 MB.",sending:"Mengirim…",err:"Gagal mengirim. Periksa koneksi lalu coba lagi.",ok:"Data terkirim",code:"Kode booking Anda",keep:"Simpan kode ini dan tunjukkan ke petugas saat serah terima.",wa:"Konfirmasi via WhatsApp",copy:"Salin kode",copied:"Tersalin ✓"},en:{req:"Please complete the highlighted fields.",file:"Please upload your ID/Passport and e-ticket.",agree:"Please tick the agreement.",date:"Return must be after pick-up.",big:"Maximum file size is 5 MB.",sending:"Sending…",err:"Could not send. Check your connection and try again.",ok:"Details received",code:"Your booking code",keep:"Keep this code and show it to our staff at handover.",wa:"Confirm on WhatsApp",copy:"Copy code",copied:"Copied ✓"}};
+function setLang(l){lang=l;const D=l==="en"?EN:ID;document.querySelectorAll("[data-t]").forEach(e=>{if(D[e.dataset.t])e.textContent=D[e.dataset.t];});document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));document.documentElement.lang=l;}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+if(/^#(en|id)$/.test(location.hash))setLang(location.hash.slice(1));else if((navigator.language||"").slice(0,2)!=="id")setLang("en");
+window.addEventListener("hashchange",()=>{if(/^#(en|id)$/.test(location.hash))setLang(location.hash.slice(1));});
+
+const files={};
+function pick(inp,box,key){
+ inp.addEventListener("change",async()=>{
+  const f=inp.files[0];const pv=box.querySelector(".pv");pv.textContent="";box.classList.remove("ok","bad");delete files[key];
+  if(!f)return;
+  let out=f;
+  if(f.type.startsWith("image/")&&f.size>1.2e6){try{out=await shrink(f);}catch(_){out=f;}}
+  if(out.size>5*1024*1024){box.classList.add("bad");$("msg").textContent=MSG[lang].big;return;}
+  files[key]=out;box.classList.add("ok");
+  if(out.type.startsWith("image/")){const im=document.createElement("img");im.src=URL.createObjectURL(out);im.alt="";pv.append(im);}else{pv.textContent="📄 "+f.name;}
+ });
+}
+function shrink(f){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const m=1800,s=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(new File([b],"foto.jpg",{type:"image/jpeg"})):rej(),"image/jpeg",.85);};im.onerror=rej;im.src=URL.createObjectURL(f);});}
+pick($("fKtp"),$("upKtp"),"ktp");pick($("fTiket"),$("upTiket"),"tiket");
+
+const F=["nama","wn","no_identitas","no_sim","no_hp","email","kontak_darurat","flight_tiba","tgl_tiba","flight_pulang","tgl_pulang","hotel","alamat_inap","rencana_ambil","rencana_kembali","lokasi","mobil"];
+const ABC="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const kodeBaru=()=>"RASA-"+Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%ABC.length]).join("");
+const iso=v=>v?new Date(v).toISOString():null;
+const ext=f=>f.type==="application/pdf"?"pdf":f.type==="image/png"?"png":f.type==="image/webp"?"webp":"jpg";
+const H={apikey:KEY,Authorization:"Bearer "+KEY};
+
+async function upload(path,f){
+ const r=await fetch(`${SB}/storage/v1/object/dokumen-sewa/${path}`,{method:"POST",headers:{...H,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});
+ if(!r.ok)throw new Error("upload "+r.status);
+}
+$("frm").addEventListener("submit",async e=>{
+ e.preventDefault();const M=MSG[lang];$("msg").textContent="";
+ let bad=null;document.querySelectorAll("[required]").forEach(i=>{const b=!i.value.trim();i.classList.toggle("bad",b);if(b&&!bad)bad=i;});
+ if(bad){$("msg").textContent=M.req;bad.focus();return;}
+ if(new Date($("rencana_kembali").value)<=new Date($("rencana_ambil").value)){$("msg").textContent=M.date;$("rencana_kembali").focus();return;}
+ if(!files.ktp||!files.tiket){$("msg").textContent=M.file;(files.ktp?$("upTiket"):$("upKtp")).classList.add("bad");return;}
+ if(!$("setuju").checked){$("msg").textContent=M.agree;return;}
+ const btn=$("send");btn.disabled=true;btn.textContent=M.sending;
+ try{
+  let kode,ok=false;
+  for(let t=0;t<3&&!ok;t++){
+   kode=kodeBaru();
+   const ktpPath=`${kode}/ktp.${ext(files.ktp)}`,tikPath=`${kode}/tiket.${ext(files.tiket)}`;
+   await upload(ktpPath,files.ktp);await upload(tikPath,files.tiket);
+   const row={kode,ktp_path:ktpPath,tiket_path:tikPath,bahasa:lang};
+   F.forEach(k=>{const v=$(k).value.trim();row[k]=k.startsWith("tgl_")||k.startsWith("rencana_")?iso(v):(v||null);});
+   const r=await fetch(`${SB}/rest/v1/sewa_customer`,{method:"POST",headers:{...H,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
+   if(r.ok)ok=true;else if(r.status!==409)throw new Error("insert "+r.status);
+  }
+  if(!ok)throw new Error("kode");
+  done(kode);
+ }catch(err){$("msg").textContent=M.err;btn.disabled=false;btn.textContent=(lang==="en"?EN:ID).send;}
+});
+function done(kode){
+ const M=MSG[lang];const nama=$("nama").value.trim();
+ const txt=lang==="en"?`Hello PT RASA, I have submitted my rental details. Booking code: ${kode} (${nama}).`:`Halo PT RASA, saya sudah mengisi data sewa. Kode booking: ${kode} (${nama}).`;
+ const app=$("app");app.textContent="";
+ const d=document.createElement("div");d.className="done";
+ const h=document.createElement("h2");h.textContent=M.ok;
+ const p1=document.createElement("p");p1.textContent=M.code;
+ const c=document.createElement("div");c.className="code";c.textContent=kode;
+ const p2=document.createElement("p");p2.textContent=M.keep;
+ const a=document.createElement("a");a.className="btn p";a.href=`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;a.target="_blank";a.rel="noopener";a.textContent=M.wa;
+ const b=document.createElement("button");b.className="btn";b.type="button";b.textContent=M.copy;
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(kode);b.textContent=M.copied;}catch(_){}};
+ d.append(h,p1,c,p2,a,b);app.append(d);window.scrollTo({top:0,behavior:"smooth"});
+}
+}
+</script>
+</body>
+</html>
